@@ -4,15 +4,33 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copiar-ilustraciones.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copiar-ilustraciones.mjs",
+    "build": "next build",
+    "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "revisar-plantillas": "tsx scripts/revisar-plantillas.ts"
+    "revisar-plantillas": "tsx scripts/revisar-plantillas.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
   }
 }

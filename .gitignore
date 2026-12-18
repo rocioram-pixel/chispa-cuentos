@@ -3,3 +3,8 @@ node_modules/
 .env*
 !.env.example
 coverage/
+public/libros/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
