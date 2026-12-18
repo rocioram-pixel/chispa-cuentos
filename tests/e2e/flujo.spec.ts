@@ -52,25 +52,17 @@ test("una familia completa el flujo en el celular, de la portada a la vista prev
   await page.getByText("mapas e historia").click();
   await seguir(page);
 
-  // 4. Mascota: un perro macho.
-  await page.getByText("Perro", { exact: true }).click();
-  await page.getByLabel("Nombre", { exact: true }).fill("Rocky");
-  await page.getByText("Macho", { exact: true }).click();
-  await page.getByText("Café", { exact: true }).click();
-  await captura(page, "06-mascota");
-  await seguir(page);
-
-  // 5. Adulto.
+  // 4. Adulto (el piloto no pregunta por mascotas: van Mandarina y Celeste).
   await page.getByText("Abuela", { exact: true }).click();
   await expect(page.getByLabel("¿Cómo le dicen los niños?")).toHaveValue("Abu");
   await captura(page, "07-adulto");
   await seguir(page);
 
-  // 6. Frase.
+  // 5. Frase.
   await page.getByRole("button", { name: "Ni tanto ni tan calvo" }).click();
   await seguir(page);
 
-  // 7. Avatares.
+  // 6. Avatares.
   await expect(page.getByRole("heading", { name: "Arma los avatares" })).toBeVisible();
   await page.getByText("Crespo").first().click();
   await page.getByText("Con anteojos").first().click();
@@ -81,11 +73,11 @@ test("una familia completa el flujo en el celular, de la portada a la vista prev
   await expect(page.getByRole("heading", { name: "Vista previa" })).toBeVisible();
   const texto = page.getByRole("region", { name: "Página 2: Una página del cuento" });
   await expect(texto).toContainText("estábamos aburridos"); // Luciano completa el grupo como primo
-  await expect(texto).toContainText("Rocky estaba sentado justo encima de mi mapa");
+  await expect(texto).toContainText("Mandarina estaba sentada justo encima de mi mapa");
   await expect(texto).toContainText("Mi abuela apareció desde la cocina");
   await expect(texto).toContainText("Ni tanto ni tan calvo.");
   await expect(page.getByText(/\{\{|\}\}/)).toHaveCount(0);
-  await expect(page.getByText(/partes? que la autora todavía está escribiendo/)).toBeVisible(); // perro y primo de relleno
+  await expect(page.getByText(/partes? que la autora todavía está escribiendo/)).toBeVisible(); // falta la guía y el cierre de Javiera
   await captura(page, "09-vista-previa");
 
   // Editar desde la vista previa vuelve a la vista previa.

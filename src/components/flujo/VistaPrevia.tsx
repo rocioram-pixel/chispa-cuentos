@@ -8,7 +8,7 @@ import { AvatarNino } from "@/components/avatar/AvatarNino";
 import { AvatarMascota } from "@/components/avatar/AvatarMascota";
 import { BotonLink, Titulo } from "@/components/ui";
 import { useBorrador } from "@/lib/borrador/store";
-import { erroresBorrador } from "@/lib/borrador/borrador";
+import { erroresBorrador, MASCOTAS_PERSONALIZABLES, mascotasDelLibro } from "@/lib/borrador/borrador";
 import { armarLibro, type PlantillasLibro } from "@/lib/story/armar";
 import type { Bloque } from "@/lib/template/motor";
 import { TextoCuento } from "./TextoCuento";
@@ -18,7 +18,7 @@ const RUTA_ILUSTRACIONES = "/libros/imperio-gatas/";
 /** Página de texto de la vista previa: desde "Todo empezó un sábado", la escena con más datos de la familia. */
 function paginaDeTexto(bloques: Bloque[]): Bloque[] {
   const inicio = bloques.findIndex((b) => b.tipo === "parrafo" && b.texto.startsWith("Todo empezó"));
-  return bloques.slice(Math.max(inicio, 0), Math.max(inicio, 0) + 16).filter((b) => b.tipo === "parrafo");
+  return bloques.slice(Math.max(inicio, 0), Math.max(inicio, 0) + 18).filter((b) => b.tipo === "parrafo");
 }
 
 export function VistaPrevia({ libro }: { libro: PlantillasLibro }) {
@@ -76,8 +76,7 @@ export function VistaPrevia({ libro }: { libro: PlantillasLibro }) {
             {b.hermanos.map((h, i) => (
               <AvatarNino key={i} opciones={h.avatar} titulo={h.nombre} size={110} />
             ))}
-            {!b.sinMascota &&
-              b.mascotas.map((m, i) => <AvatarMascota key={i} especie={m.especie} color={m.color} titulo={m.nombre} size={90} />)}
+            {mascotasDelLibro(b).map((m, i) => <AvatarMascota key={i} especie={m.especie} color={m.color} titulo={m.nombre} size={90} />)}
           </div>
         </div>
       </Pagina>
@@ -119,7 +118,9 @@ export function VistaPrevia({ libro }: { libro: PlantillasLibro }) {
             ["familia/narrador", `Quien narra: ${b.narrador.nombre}`],
             ["familia/ninos", b.hermanos.length ? `Niños: ${b.hermanos.map((h) => h.nombre).join(" y ")}` : "Agregar hermanos, primos o amigos"],
             ["familia/fortalezas", "En qué es bueno quien narra"],
-            ["familia/mascota", b.sinMascota ? "Mascota: usan las gatas del cuento" : `Mascota: ${b.mascotas.map((m) => m.nombre).join(" y ")}`],
+            ...(MASCOTAS_PERSONALIZABLES
+              ? [["familia/mascota", b.sinMascota ? "Mascota: usan las gatas del cuento" : `Mascota: ${b.mascotas.map((m) => m.nombre).join(" y ")}`]]
+              : []),
             ["familia/adulto", `Adulto: ${b.adulto.relacion} (${b.adulto.apodo})`],
             ["familia/frase", b.frase ? `Frase: «${b.frase}»` : "Agregar una frase familiar"],
             ["avatares", "Avatares"],

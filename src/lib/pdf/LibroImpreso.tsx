@@ -2,6 +2,7 @@ import { AvatarNino } from "@/components/avatar/AvatarNino";
 import { AvatarMascota } from "@/components/avatar/AvatarMascota";
 import { PELAJES } from "@/components/avatar/catalogo";
 import type { Borrador } from "@/lib/borrador/tipos";
+import { mascotasDelLibro } from "@/lib/borrador/borrador";
 import type { LibroArmado } from "@/lib/story/armar";
 import type { Bloque } from "@/lib/template/motor";
 
@@ -26,8 +27,8 @@ export function LibroImpreso({
     { n: borrador.narrador, rol: "narrador" },
     ...borrador.hermanos.map((n, i) => ({ n, rol: i === 0 ? "hermano1" : "hermano2" })),
   ];
-  const mascotas = borrador.sinMascota ? [] : borrador.mascotas;
-  const relleno = (["hermano1", "hermano2", "mascota1", "mascota2"] as const).filter((r) => c[r]!.relleno === true);
+  const mascotas = mascotasDelLibro(borrador);
+  const relleno = (["hermano1", "hermano2"] as const).filter((r) => c[r]!.relleno === true);
 
   return (
     <html lang="es-CL">

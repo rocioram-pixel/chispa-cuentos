@@ -10,7 +10,7 @@ const atkinson = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "70
 
 export const metadata: Metadata = {
   title: { default: "Chispa: cuentos para convivir con la IA", template: "%s · Chispa" },
-  description: "Un cuento con tus hijos, tu mascota y Chispa, una asistente de IA que a veces se equivoca.",
+  description: "Un cuento con tus hijos, dos gatas y Chispa, una asistente de IA que a veces se equivoca.",
   robots: { index: false, follow: false }, // piloto privado
 };
 

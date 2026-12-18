@@ -2,13 +2,6 @@
 {{! Texto de la autora. Solo se agregaron marcadores; el único cambio de texto es "Si po" → "Sí po". }}
 {{! Roles: narrador = Matías, hermano1 = Javiera, hermano2 = Luciano, mascota1 = Mandarina, mascota2 = Celeste, adulto = la Ma. }}
 
-{{#si hermano1.relleno}}
-[FALTA TEXTO: presentar a {{hermano1.nombre}} como {{hermano1.vinculo}} que está de visita ese sábado]
-{{/si}}
-{{#si hermano2.relleno}}
-[FALTA TEXTO: presentar a {{hermano2.nombre}} como {{hermano2.vinculo}} que está de visita ese sábado]
-{{/si}}
-
 Yo tengo un problema con los mapas.
 
 Cuando veo uno, necesito saber qué había ahí antes.
@@ -32,6 +25,15 @@ Pero eso no tiene nada que ver con esta historia. Creo.
 Todo empezó un sábado en que estábamos {{g:ninos|aburridas|aburridos}}.
 
 {{hermano2.nombre}} estaba jugando Play. Se suponía que tenía entrenamiento de fútbol, pero se le había olvidado, y a esa altura ya era muy tarde para acordarse. {{hermano1.nombre}} hacía manualidades. Se lo pasa haciendo manualidades. Yo dibujaba un mapa sobre la mesa del comedor.
+
+{{! Primos de relleno (texto de la autora, 18 dic 2026). }}
+{{#si hermano2.relleno}}
+{{g:hermano2|La|El}} {{hermano2.nombre}} viene a nuestra casa casi siempre después del colegio. Yo creo que se cree {{g:hermano2|hermana nuestra|hermano nuestro}}.
+{{/si}}
+
+{{#si hermano1.relleno}}
+{{g:hermano1|La|El}} {{hermano1.llamado}} es de {{g:hermano1|esas primas|esos primos}} que uno ve mucho pero que cuando {{g:hermano1|la|lo}} ve, como que uno queda “lleno” de {{hermano1.nombre}} por un buen tiempo.
+{{/si}}
 
 {{mascota1.nombre}} estaba {{g:mascota1|sentada|sentado}} justo encima de mi mapa. Siempre se sienta encima de las cosas.
 

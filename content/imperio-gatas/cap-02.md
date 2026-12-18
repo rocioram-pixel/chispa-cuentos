@@ -170,7 +170,7 @@ Tenía razón. El libro estaba debajo de mi codo. Lo abrí y lo comparé con la 
 {{#si hermano1.mellizo}}
 —Mira tú —dijo {{hermano1.nombre}}—. {{g:narrador|La mellicita emperatriz|El mellicito emperador}} sabe cosas.
 {{#sino}}
-—Mira tú —dijo {{hermano1.nombre}}—. [FALTA TEXTO: cómo {{hermano1.nombre}} se burla de quien narra cuando no son mellizos (reemplaza "El mellicito emperador sabe cosas")]
+—Mira tú —dijo {{hermano1.nombre}}—. {{g:narrador|La niña emperatriz|El niño emperador}} sabe cosas.
 {{/si}}
 
 —¡No soy {{g:narrador|emperatriz|emperador}} todavía!

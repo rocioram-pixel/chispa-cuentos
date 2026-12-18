@@ -53,6 +53,25 @@ export function ninoVacio(avatar: Partial<AvatarNino> = {}): NinoBorrador {
   };
 }
 
+/**
+ * Piloto: las mascotas no se personalizan (decisión de la autora, 18 dic 2026).
+ * Mandarina y Celeste son parte de la historia. El motor sigue soportando mascotas
+ * para cuando vuelvan; basta con poner esto en true.
+ */
+export const MASCOTAS_PERSONALIZABLES = false;
+
+/** Las gatas del cuento, tal como se muestran en portada y personajes. */
+export const GATAS_DEL_CUENTO: MascotaBorrador[] = [
+  { especie: "gato", especieOtra: "", nombre: "Mandarina", genero: "f", color: "naranja", mana: "" },
+  { especie: "gato", especieOtra: "", nombre: "Celeste", genero: "f", color: "gris", mana: "" },
+];
+
+/** ¿Usa este borrador las mascotas de la familia? */
+export const usaMascotasPropias = (b: Borrador) => MASCOTAS_PERSONALIZABLES && !b.sinMascota;
+
+/** Las mascotas que aparecen en el libro: las de la familia o las gatas del cuento. */
+export const mascotasDelLibro = (b: Borrador) => (usaMascotasPropias(b) ? b.mascotas : GATAS_DEL_CUENTO);
+
 export function mascotaVacia(): MascotaBorrador {
   return { especie: "gato", especieOtra: "", nombre: "", genero: null, color: "naranja", mana: "" };
 }
@@ -138,7 +157,7 @@ export function erroresBorrador(b: Borrador): string[] {
     ...(b.consentimiento ? [] : ["Falta aceptar el consentimiento."]),
     ...erroresNino(b.narrador, "quien narra"),
     ...b.hermanos.flatMap((h, i) => erroresNino(h, i === 0 ? "segundo niño" : "tercer niño")),
-    ...(b.sinMascota ? [] : b.mascotas.flatMap((m, i) => erroresMascota(m, i))),
+    ...(usaMascotasPropias(b) ? b.mascotas.flatMap((m, i) => erroresMascota(m, i)) : []),
     ...erroresAdulto(b.adulto),
     ...erroresFrase(b.frase),
   ];
@@ -171,7 +190,7 @@ export function aFamilia(b: Borrador): Familia {
   return {
     narrador: { ...aNino(b.narrador, false), vinculo: undefined, mellizo: undefined },
     hermanos: b.hermanos.map((h, i) => aNino(h, i === 0)),
-    mascotas: b.sinMascota
+    mascotas: !usaMascotasPropias(b)
       ? []
       : b.mascotas.map((m) => ({
           nombre: limpiarNombre(m.nombre),

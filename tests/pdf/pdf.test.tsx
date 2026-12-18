@@ -33,7 +33,7 @@ describe("HTML del libro", () => {
   it("trae portada, personajes, cuento, guía y página final sin marcadores", async () => {
     const b = familia();
     const html = await htmlDelLibro(contenido, armarLibro(contenido, b), b);
-    expect(html).toContain("Una historia de Sofía, Amanda, Rosa, Canela, Luna");
+    expect(html).toContain("Una historia de Sofía, Amanda, Rosa, Mandarina, Celeste");
     expect(html).toContain("Los personajes");
     expect(html).toContain("Para conversar en familia");
     expect(html).toContain("Este libro es de");

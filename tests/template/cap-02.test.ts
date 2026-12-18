@@ -58,6 +58,7 @@ describe("capítulo 2", () => {
     const r = libro(NINO_NARRADOR_SOLO_GATO_MACHO);
     const t = textoPlano(NINO_NARRADOR_SOLO_GATO_MACHO);
     expect(t).toContain("No sabía que Pancho duerme en la ropa limpia.");
+    expect(t).toContain("—Mira tú —dijo Javiera—. El niño emperador sabe cosas.");
     expect(t).toContain("Yo miré al Pancho");
     expect(t).toContain("Territorio del Pancho");
     expect(t).toContain("En la época del emperador Pancho");
@@ -67,7 +68,6 @@ describe("capítulo 2", () => {
     expect(t).toContain("El Pa se enoja");
     expect(t).toContain("—Y yo sé de hacer cosas bonitas y seguras —dijo Javiera.\n");
     expect(r.faltantes).toEqual([
-      '[FALTA TEXTO: cómo Javiera se burla de quien narra cuando no son mellizos (reemplaza "El mellicito emperador sabe cosas")]',
       '[FALTA TEXTO: qué dice Javiera para reclamar el mando cuando no es melliza de quien narra (reemplaza "Yo nací primero. Un minuto antes")]',
     ]);
   });

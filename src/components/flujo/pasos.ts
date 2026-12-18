@@ -1,5 +1,7 @@
+import { MASCOTAS_PERSONALIZABLES } from "@/lib/borrador/borrador";
+
 /** Orden del formulario. Una pregunta por pantalla; los avatares son el último paso. */
-export const PASOS = [
+const TODOS_LOS_PASOS = [
   { id: "narrador", nombre: "Quién narra", ruta: "/crear/familia/narrador" },
   { id: "ninos", nombre: "Los demás niños", ruta: "/crear/familia/ninos" },
   { id: "fortalezas", nombre: "En qué es bueno quien narra", ruta: "/crear/familia/fortalezas" },
@@ -9,7 +11,10 @@ export const PASOS = [
   { id: "avatares", nombre: "Los avatares", ruta: "/crear/avatares" },
 ] as const;
 
-export type IdPaso = (typeof PASOS)[number]["id"];
+export type IdPaso = (typeof TODOS_LOS_PASOS)[number]["id"];
+
+/** Pasos activos. En el piloto no se pregunta por mascotas. */
+export const PASOS = TODOS_LOS_PASOS.filter((p) => MASCOTAS_PERSONALIZABLES || p.id !== "mascota");
 
 export function navegacion(id: IdPaso) {
   const i = PASOS.findIndex((p) => p.id === id);

@@ -9,7 +9,7 @@ export default function Portada() {
         Un cuento donde tus hijos aprenden a convivir con la IA
       </h1>
       <p className="max-w-xl text-lg text-tinta-suave">
-        Tus hijos, tu mascota y Chispa, una asistente entusiasta que a veces se equivoca. La historia es de una
+        Tus hijos, dos gatas con mucha personalidad y Chispa, una asistente entusiasta que a veces se equivoca. La historia es de una
         autora; ustedes ponen los detalles de su familia.
       </p>
       <Image

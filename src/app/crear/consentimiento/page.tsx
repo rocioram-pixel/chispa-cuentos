@@ -21,7 +21,6 @@ export default function Consentimiento() {
         <ul className="ml-6 list-disc space-y-1">
           <li>El nombre de pila de cada niño (o un apodo), su edad y si es niño o niña.</li>
           <li>En qué es bueno cada uno y cómo se ve su avatar dibujado.</li>
-          <li>El nombre, la especie, el color y una maña de su mascota.</li>
           <li>Cómo le dicen al adulto de la casa y una frase familiar, si quieres.</li>
         </ul>
         <p>

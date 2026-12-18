@@ -7,6 +7,7 @@ import { AvatarNino } from "@/components/avatar/AvatarNino";
 import { AvatarMascota } from "@/components/avatar/AvatarMascota";
 import { OJOS, PELAJES, PELO_COLORES, PELO_FORMAS, PIELES, ROPAS } from "@/components/avatar/catalogo";
 import { useBorrador } from "@/lib/borrador/store";
+import { usaMascotasPropias } from "@/lib/borrador/borrador";
 import type { AvatarNino as Opc, Borrador } from "@/lib/borrador/tipos";
 
 function EditorNino({ nombre, avatar, cambiar }: { nombre: string; avatar: Opc; cambiar: (c: Partial<Opc>) => void }) {
@@ -55,7 +56,7 @@ function Editor() {
       {ninos.map((n, i) => (
         <EditorNino key={i} nombre={n.nombre} avatar={n.avatar} cambiar={(c) => actualizar((x) => n.set(x, { ...n.avatar, ...c }))} />
       ))}
-      {!b.sinMascota &&
+      {usaMascotasPropias(b) &&
         b.mascotas.map((m, i) => (
           <section key={`m${i}`} className="mb-8 rounded-3xl border-2 border-borde bg-papel p-5">
             <h2 className="mb-4 font-titulo text-2xl font-bold text-azul">{m.nombre || "Mascota"}</h2>

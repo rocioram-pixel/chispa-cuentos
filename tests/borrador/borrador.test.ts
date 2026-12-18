@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aFamilia, borradorVacio, erroresBorrador, ninoVacio } from "@/lib/borrador/borrador";
+import { aFamilia, borradorVacio, erroresBorrador, mascotasDelLibro, ninoVacio } from "@/lib/borrador/borrador";
 import type { Borrador } from "@/lib/borrador/tipos";
 
 function completo(): Borrador {
@@ -21,7 +21,8 @@ describe("borrador", () => {
   it("convierte a los datos del cuento, limpiando espacios y juntando fortalezas", () => {
     const f = aFamilia(completo());
     expect(f.narrador).toMatchObject({ nombre: "Sofía", fortalezas: ["leer", "bailar"] });
-    expect(f.mascotas[0]).toMatchObject({ especie: "otra", especieOtra: { f: "coneja", m: "coneja" } });
+    // Piloto: las mascotas que escriba la familia no se usan; el cuento lleva a Mandarina y Celeste.
+    expect(f.mascotas).toEqual([]);
     expect(f.frase).toBeUndefined();
   });
 
@@ -53,9 +54,10 @@ describe("borrador", () => {
     expect(aFamilia(b).mascotas).toEqual([]);
   });
 
-  it("la segunda mascota debe ser gato", () => {
+  it("en el piloto no se validan mascotas (no se preguntan)", () => {
     const b = completo();
-    b.mascotas.push({ especie: "perro", especieOtra: "", nombre: "Rex", genero: "m", color: "cafe", mana: "" });
-    expect(erroresBorrador(b)).toContain("Por ahora la segunda mascota solo puede ser gato.");
+    b.mascotas.push({ especie: "perro", especieOtra: "", nombre: "", genero: null, color: "cafe", mana: "" });
+    expect(erroresBorrador(b)).toEqual([]);
+    expect(mascotasDelLibro(b).map((m) => m.nombre)).toEqual(["Mandarina", "Celeste"]);
   });
 });

@@ -59,6 +59,8 @@ describe("capítulo 1", () => {
     const r = libro(NINO_NARRADOR_SOLO_GATO_MACHO);
     const t = textoPlano(NINO_NARRADOR_SOLO_GATO_MACHO);
     expect(t).toContain("Pancho es un gato negro, redondo");
+    expect(t).toContain("El Luciano viene a nuestra casa casi siempre después del colegio. Yo creo que se cree hermano nuestro.");
+    expect(t).toContain("La Javi es de esas primas que uno ve mucho pero que cuando la ve, como que uno queda “lleno” de Javiera por un buen tiempo.");
     expect(t).toContain("Pancho estaba sentado justo encima");
     expect(t).toContain("Ese gato no respeta ninguna frontera.");
     expect(t).toContain("—Es un invasor —dije.");
@@ -67,8 +69,6 @@ describe("capítulo 1", () => {
     expect(t).toContain("—Pa —dijo.");
     expect(t).toContain("mitad para cada uno"); // Pancho + Celeste: grupo masculino
     expect(r.faltantes).toEqual([
-      "[FALTA TEXTO: presentar a Javiera como prima que está de visita ese sábado]",
-      "[FALTA TEXTO: presentar a Luciano como primo que está de visita ese sábado]",
       '[FALTA TEXTO: alternativa a "los gatos naranjos son medio locos" para un gato negro]',
       '[FALTA TEXTO: discusión sobre quién manda cuando Javiera no es melliza de quien narra (reemplaza "nací un minuto antes")]',
     ]);
