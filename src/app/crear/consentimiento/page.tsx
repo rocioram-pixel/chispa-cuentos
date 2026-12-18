@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Boton, Titulo } from "@/components/ui";
 import { useBorrador } from "@/lib/borrador/store";
 import { VERSION_CONSENTIMIENTO } from "@/lib/borrador/borrador";
+import { cuentasActivas } from "@/lib/db/config";
 
 // BORRADOR para revisión de un abogado antes de lanzar (Ley 21.719).
 export default function Consentimiento() {
@@ -22,10 +23,13 @@ export default function Consentimiento() {
           <li>El nombre de pila de cada niño (o un apodo), su edad y si es niño o niña.</li>
           <li>En qué es bueno cada uno y cómo se ve su avatar dibujado.</li>
           <li>Cómo le dicen al adulto de la casa y una frase familiar, si quieres.</li>
+          {cuentasActivas && <li>Tu correo, al descargar, para guardar el libro en tu cuenta.</li>}
         </ul>
         <p>
-          No pedimos apellidos, colegios, direcciones, fechas de nacimiento ni fotos. Durante esta prueba los datos se
-          guardan solo en este dispositivo y puedes borrarlos cuando quieras desde «Mis datos».
+          No pedimos apellidos, colegios, direcciones, fechas de nacimiento ni fotos.{" "}
+          {cuentasActivas
+            ? "Los datos se guardan en tu cuenta, no se comparten con nadie y puedes borrar todo cuando quieras desde «Mis datos»."
+            : "Durante esta prueba los datos se guardan solo en este dispositivo y puedes borrarlos cuando quieras desde «Mis datos»."}
         </p>
         <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-azul-claro p-4">
           <input

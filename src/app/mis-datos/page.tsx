@@ -5,23 +5,44 @@ import { AvatarNino } from "@/components/avatar/AvatarNino";
 import { Boton, BotonLink, Titulo } from "@/components/ui";
 import { borrarTodo, useBorrador } from "@/lib/borrador/store";
 import { usaMascotasPropias } from "@/lib/borrador/borrador";
+import { cerrarSesion, useCuenta } from "@/components/cuenta/useCuenta";
 
 export default function MisDatos() {
   const { borrador: b, listo } = useBorrador();
   const [confirmar, setConfirmar] = useState(false);
   const [borrado, setBorrado] = useState(false);
+  const [falloServidor, setFalloServidor] = useState(false);
+  const cuenta = useCuenta();
 
-  if (!listo) return <p className="text-tinta-suave">Cargando…</p>;
+  async function borrar() {
+    setFalloServidor(false);
+    if (cuenta.correo) {
+      const r = await fetch("/api/cuenta/borrar", { method: "POST" }).catch(() => null);
+      if (!r?.ok) return setFalloServidor(true);
+      await cerrarSesion();
+    }
+    borrarTodo();
+    setConfirmar(false);
+    setBorrado(true);
+  }
+
+  if (!listo || cuenta.cargando) return <p className="text-tinta-suave">Cargando…</p>;
   const hayDatos = !!b.consentimiento || !!b.narrador.nombre;
 
   return (
     <>
-      <Titulo sub="Durante esta prueba, los datos se guardan solo en este dispositivo.">
+      <Titulo
+        sub={
+          cuenta.correo
+            ? `Tu libro está guardado en la cuenta de ${cuenta.correo} y en este dispositivo.`
+            : "Durante esta prueba, los datos se guardan solo en este dispositivo."
+        }
+      >
         Mis datos
       </Titulo>
       {borrado && (
         <p role="status" className="mb-6 rounded-xl bg-azul-claro p-4 text-lg">
-          Listo. Borramos todos los datos de tu familia de este dispositivo.
+          Listo. Borramos todos los datos de tu familia{cuenta.activas ? ", y tu cuenta si tenías una" : " de este dispositivo"}.
         </p>
       )}
       {!hayDatos ? (
@@ -106,7 +127,8 @@ export default function MisDatos() {
               Borrar todo
             </h2>
             <p className="mb-4 text-lg">
-              Elimina a todos los niños, el adulto y la frase. No se puede
+              Elimina a todos los niños, el adulto y la frase
+              {cuenta.correo ? ", y también tu cuenta y el registro del consentimiento" : ""}. No se puede
               deshacer.
             </p>
             {!confirmar ? (
@@ -120,17 +142,18 @@ export default function MisDatos() {
                 </p>
                 <Boton
                   peligro
-                  onClick={() => {
-                    borrarTodo();
-                    setConfirmar(false);
-                    setBorrado(true);
-                  }}
+                  onClick={borrar}
                 >
                   Sí, borrar todo
                 </Boton>
                 <Boton secundario onClick={() => setConfirmar(false)}>
                   Cancelar
                 </Boton>
+                {falloServidor && (
+                  <p role="alert" className="w-full text-error">
+                    No pudimos borrar tu cuenta. Intenta de nuevo en un momento.
+                  </p>
+                )}
               </div>
             )}
           </section>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Atkinson_Hyperlegible, Baloo_2 } from "next/font/google";
 import "./globals.css";
+import { SincronizarCuenta } from "@/components/cuenta/SincronizarCuenta";
 
 // next/font descarga las fuentes al compilar y las sirve desde nuestro dominio:
 // el navegador de la familia no se conecta a Google.
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main id="contenido" className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+          <SincronizarCuenta />
           {children}
         </main>
         <footer className="border-t border-borde px-4 py-6 text-center text-sm text-tinta-suave">

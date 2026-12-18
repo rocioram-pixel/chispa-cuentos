@@ -1,8 +1,10 @@
 import type { Familia, Nino } from "../story/tipos";
 import { COLORES } from "../story/colores";
+import { cuentasActivas } from "../db/config";
 import type { AvatarNino, Borrador, MascotaBorrador, NinoBorrador } from "./tipos";
 
-export const VERSION_CONSENTIMIENTO = "piloto-2026-12";
+/** Cambia cuando cambia el texto del consentimiento (queda registrado qué versión aceptó cada familia). */
+export const VERSION_CONSENTIMIENTO = cuentasActivas ? "piloto-2026-12-cuentas" : "piloto-2026-12";
 
 export const FORTALEZAS = [
   "mapas e historia",
