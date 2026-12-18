@@ -238,7 +238,7 @@ function FormMascota({ m, i, cambiar }: { m: MascotaBorrador; i: number; cambiar
       />
       <Campo
         etiqueta="Una maña (opcional)"
-        ayuda="Por ejemplo: se sienta encima de todo, duerme en la ropa limpia."
+        ayuda="Completa la frase «No sabía que [nombre]…». Por ejemplo: duerme en la ropa limpia."
         value={m.mana}
         maxLength={80}
         onChange={(e) => cambiar({ mana: e.target.value })}

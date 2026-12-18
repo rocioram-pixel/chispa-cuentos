@@ -217,7 +217,7 @@ La República de las Croquetas.
 
 La Confederación de las Cajas Vacías.
 
-Y el Territorio Independiente de {{g:mascota1|la|el}} {{mascota1.nombre}}, que ocupaba una parte enorme de la pantalla.
+Y el Territorio Independiente {{g:mascota1|de la|del}} {{mascota1.nombre}}, que ocupaba una parte enorme de la pantalla.
 
 —¿Por qué {{g:mascota1|la|el}} {{mascota1.nombre}} tiene tanto territorio? —pregunté.
 

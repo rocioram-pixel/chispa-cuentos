@@ -17,7 +17,9 @@ describe("variables", () => {
     expect(texto("{{familia.frase}}", c)).toBe("Sandía con almendras.");
   });
   it("usa el apodo si existe y si no el nombre", () => {
-    expect(texto("{{hermano1.llamado}} / {{narrador.llamado}}")).toBe("Javi / Matías");
+    expect(texto("{{hermano1.llamado}} / {{narrador.llamado}}")).toBe("Javi / Mati");
+    const sinApodo = construirContexto({ ...FAMILIA_ORIGINAL, narrador: { ...FAMILIA_ORIGINAL.narrador, apodo: undefined } });
+    expect(texto("{{narrador.llamado}}", sinApodo)).toBe("Matías");
   });
 });
 

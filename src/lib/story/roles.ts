@@ -7,11 +7,11 @@ import type { Adulto, Familia, Genero, Mascota, Nino } from "./tipos";
  * las gatas originales).
  */
 export const ORIGINALES = {
-  narrador: { nombre: "Matías", edad: 9, genero: "m", fortalezas: ["mapas e historia"] } satisfies Nino,
+  narrador: { nombre: "Matías", apodo: "Mati", edad: 9, genero: "m", fortalezas: ["mapas e historia"] } satisfies Nino,
   hermano1: { nombre: "Javiera", apodo: "Javi", edad: 9, genero: "f", fortalezas: ["manualidades y seguridad"], vinculo: "hermano", mellizo: true } satisfies Nino,
   hermano2: { nombre: "Luciano", apodo: "Luci", edad: 11, genero: "m", fortalezas: ["números y medidas"], vinculo: "hermano" } satisfies Nino,
-  mascota1: { nombre: "Mandarina", especie: "gato", genero: "f", color: "naranja", mana: "se sienta encima de todo" } satisfies Mascota,
-  mascota2: { nombre: "Celeste", especie: "gato", genero: "f", color: "gris", mana: "prefiere los lugares tranquilos" } satisfies Mascota,
+  mascota1: { nombre: "Mandarina", especie: "gato", genero: "f", color: "naranja" } satisfies Mascota,
+  mascota2: { nombre: "Celeste", especie: "gato", genero: "f", color: "gris" } satisfies Mascota,
   adulto: { apodo: "Ma", relacion: "mamá", genero: "f" } satisfies Adulto,
   frase: "Sandía con almendras",
 } as const;
@@ -39,6 +39,8 @@ export const ESQUEMA: Record<string, string[]> = {
   familia: ["frase"],
   /** Rol virtual: los tres niños juntos. Femenino solo si todas son niñas. */
   ninos: ["genero"],
+  /** Rol virtual: quien narra y hermano2 juntos ("los dos miramos a Javiera"). */
+  narradorYHermano2: ["genero"],
   /** Rol virtual: las dos mascotas juntas. */
   mascotas: ["genero", "especie"],
 };
@@ -116,6 +118,7 @@ export function construirContexto(f: Familia): Contexto {
   ctx.ninos = {
     genero: grupo([ctx.narrador!.genero, ctx.hermano1!.genero, ctx.hermano2!.genero] as Genero[]),
   };
+  ctx.narradorYHermano2 = { genero: grupo([ctx.narrador!.genero, ctx.hermano2!.genero] as Genero[]) };
   const e1 = ctx.mascota1!.especie;
   const e2 = ctx.mascota2!.especie;
   ctx.mascotas = {

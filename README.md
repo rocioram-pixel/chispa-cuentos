@@ -7,7 +7,7 @@ Piloto de la web donde una familia personaliza "Chispa y el imperio de las gatas
 | Fase | Estado |
 | --- | --- |
 | 1. Plan | Aprobado |
-| 2. Motor de plantillas | Listo: motor, pruebas y capítulo 1 marcado |
+| 2. Motor de plantillas | Listo: motor, pruebas y cuento completo marcado (cap. 1 y 2; faltan las variantes que escribe la autora y la guía) |
 | 3. Flujo sin base de datos | Listo: formulario, avatares y vista previa (datos solo en el navegador) |
 | 4. PDF | Listo: PDF bajo pedido, bloqueado mientras haya [FALTA TEXTO]; versión de revisión con ?revision=1 |
 | 5. Cuentas y datos | Pendiente |
