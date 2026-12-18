@@ -94,7 +94,27 @@ test("una familia completa el flujo en el celular, de la portada a la vista prev
   await page.getByRole("button", { name: "Guardar y volver" }).click();
   await expect(page.getByRole("region", { name: "Página 2: Una página del cuento" })).toContainText("Al tiro.");
 
+  // Descarga: el libro aún tiene partes sin escribir, así que el PDF normal está bloqueado.
+  await page.getByRole("link", { name: "Seguir a la descarga" }).click();
+  await expect(page.getByRole("button", { name: "Descargar PDF" })).toBeDisabled();
+  await captura(page, "10-descarga");
+
+  // La autora puede bajar la versión de revisión con ?revision=1.
+  await page.goto("/crear/descarga?revision=1");
+  const [descarga] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Descargar versión de revisión" }).click(),
+  ]);
+  expect(descarga.suggestedFilename()).toBe("chispa-imperio-gatas-revision.pdf");
+  if (CAPTURAS) await descarga.saveAs(`${CAPTURAS}/libro-revision.pdf`);
+
   expect(Date.now() - inicio).toBeLessThan(10 * 60 * 1000);
+});
+
+test("la API no genera un libro incompleto ni acepta datos inválidos", async ({ request }) => {
+  expect((await request.post("/api/pdf", { data: "no es json", headers: { "Content-Type": "application/json" } })).status()).toBe(400);
+  expect((await request.post("/api/pdf", { data: { version: 1, libro: "otro" } })).status()).toBe(400);
+  expect((await request.post("/api/pdf", { data: { version: 1, libro: "imperio-gatas" } })).status()).toBe(400);
 });
 
 test("Mis datos: borrar todo con confirmación", async ({ page }) => {

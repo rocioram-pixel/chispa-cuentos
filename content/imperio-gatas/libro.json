@@ -4,10 +4,18 @@
   "versionPlantilla": "2.0.0-piloto",
   "fuente": "PDF v2 (17 dic 2026), texto de Rocío Ramírez",
   "capitulos": [
-    { "archivo": "cap-01.md", "gratis": true, "fin": "Ese fue el segundo error." }
+    {
+      "archivo": "cap-01.md",
+      "gratis": true,
+      "fin": "Ese fue el segundo error."
+    },
+    {
+      "archivo": "cap-02.md"
+    }
   ],
   "pendientes": [
-    "Capítulos siguientes: la autora los marca con roles a partir del capítulo 1",
+    "cap-02.md: el resto del cuento marcado con roles",
     "guia-familia.md: guía para conversar en familia"
-  ]
+  ],
+  "guia": "guia-familia.md"
 }

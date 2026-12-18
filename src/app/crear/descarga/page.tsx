@@ -1,15 +1,14 @@
-import { BotonLink, Titulo } from "@/components/ui";
+import { Suspense } from "react";
+import { leerLibro } from "@/lib/contenido";
+import { Descarga } from "@/components/flujo/Descarga";
 
 export const metadata = { title: "Descarga" };
 
-// Fase 4: aquí se genera el PDF. Fase 5: el botón "Quiero comprarlo" registra el interés.
-export default function Descarga() {
+export default function Pagina() {
+  const { titulo, capitulos, guia } = leerLibro("imperio-gatas");
   return (
-    <>
-      <Titulo sub="La descarga del libro completo en PDF llega en la próxima versión del piloto.">Tu libro está casi listo</Titulo>
-      <BotonLink href="/crear/vista-previa" secundario>
-        Volver a la vista previa
-      </BotonLink>
-    </>
+    <Suspense>
+      <Descarga libro={{ titulo, capitulos: capitulos.map((c) => ({ plantilla: c.plantilla })), guia }} />
+    </Suspense>
   );
 }

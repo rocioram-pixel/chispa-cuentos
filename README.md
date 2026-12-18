@@ -9,7 +9,7 @@ Piloto de la web donde una familia personaliza "Chispa y el imperio de las gatas
 | 1. Plan | Aprobado |
 | 2. Motor de plantillas | Listo: motor, pruebas y capítulo 1 marcado |
 | 3. Flujo sin base de datos | Listo: formulario, avatares y vista previa (datos solo en el navegador) |
-| 4. PDF | Pendiente |
+| 4. PDF | Listo: PDF bajo pedido, bloqueado mientras haya [FALTA TEXTO]; versión de revisión con ?revision=1 |
 | 5. Cuentas y datos | Pendiente |
 | 6. Portada y capítulo gratis | Pendiente |
 | 7. Publicación de prueba | Pendiente |
@@ -23,6 +23,14 @@ npm install
 npm run dev                 # web en http://localhost:3000
 npm test                    # pruebas del motor, el borrador y los avatares
 npm run test:e2e            # flujo completo en tamaño celular (Playwright)
+```
+
+El PDF se genera con Chromium. En el computador, indica tu Chrome con `CHROME_PATH`
+(por ejemplo `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run dev`).
+En Vercel se usa `@sparticuz/chromium` y no hay que configurar nada.
+
+```
+CHROME_PATH=/ruta/a/chrome npm test   # incluye las pruebas que generan el PDF de verdad
 npm run typecheck
 npm run revisar-plantillas  # errores y [FALTA TEXTO] por familia de prueba
 ```
@@ -35,4 +43,5 @@ npm run revisar-plantillas  # errores y [FALTA TEXTO] por familia de prueba
 - `src/app/`: pantallas (libros, consentimiento, formulario por pasos, avatares, vista previa, mis datos).
 - `src/lib/borrador/`: datos que llena la familia, validación y guardado en el navegador.
 - `src/components/avatar/`: avatares SVG por capas.
+- `src/lib/pdf/` y `src/app/api/pdf/`: el libro para imprimir y su generación en PDF.
 - `tests/`: pruebas (Vitest), familias de prueba y flujo e2e (Playwright).

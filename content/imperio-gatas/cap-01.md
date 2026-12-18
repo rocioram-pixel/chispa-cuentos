@@ -199,7 +199,7 @@ Nos miramos.
 
 —Y con una zona para que {{mascota1.nombre}} pueda hacer sus locuras —dijo {{hermano1.nombre}}.
 
-Chispa había hecho buenas preguntas. {{g:ninos|Nosotras|Nosotros}} le contestamos cada uno por su lado, como cuando la profesora pregunta algo y todo el curso grita una respuesta distinta.
+Chispa había hecho buenas preguntas. {{g:ninos|Nosotras|Nosotros}} le contestamos {{g:ninos|cada una|cada uno}} por su lado, como cuando la profesora pregunta algo y todo el curso grita una respuesta distinta.
 
 —¡Entendido! —dijo Chispa.
 

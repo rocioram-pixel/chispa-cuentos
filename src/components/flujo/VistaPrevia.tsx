@@ -8,9 +8,9 @@ import { AvatarNino } from "@/components/avatar/AvatarNino";
 import { AvatarMascota } from "@/components/avatar/AvatarMascota";
 import { BotonLink, Titulo } from "@/components/ui";
 import { useBorrador } from "@/lib/borrador/store";
-import { aFamilia, erroresBorrador } from "@/lib/borrador/borrador";
-import { construirContexto } from "@/lib/story/roles";
-import { renderizar, type Bloque } from "@/lib/template/motor";
+import { erroresBorrador } from "@/lib/borrador/borrador";
+import { armarLibro, type PlantillasLibro } from "@/lib/story/armar";
+import type { Bloque } from "@/lib/template/motor";
 import { TextoCuento } from "./TextoCuento";
 
 const RUTA_ILUSTRACIONES = "/libros/imperio-gatas/";
@@ -21,7 +21,7 @@ function paginaDeTexto(bloques: Bloque[]): Bloque[] {
   return bloques.slice(Math.max(inicio, 0), Math.max(inicio, 0) + 16).filter((b) => b.tipo === "parrafo");
 }
 
-export function VistaPrevia({ titulo, plantilla }: { titulo: string; plantilla: string }) {
+export function VistaPrevia({ libro }: { libro: PlantillasLibro }) {
   const router = useRouter();
   const { borrador: b, listo } = useBorrador();
   const errores = listo ? erroresBorrador(b) : [];
@@ -32,11 +32,11 @@ export function VistaPrevia({ titulo, plantilla }: { titulo: string; plantilla: 
 
   const resultado = useMemo(() => {
     if (!listo || errores.length) return null;
-    const ctx = construirContexto(aFamilia(b));
-    return { ctx, ...renderizar(plantilla, ctx) };
+    // El mismo armado que usa el PDF: la vista previa y el libro tienen el mismo texto.
+    return armarLibro(libro, b);
     // errores se deriva de b
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listo, b, plantilla]);
+  }, [listo, b, libro]);
 
   if (!listo) return <p className="text-tinta-suave">Cargando…</p>;
   if (!resultado) {
@@ -53,7 +53,8 @@ export function VistaPrevia({ titulo, plantilla }: { titulo: string; plantilla: 
     );
   }
 
-  const { ctx, bloques, faltantes } = resultado;
+  const { ctx, faltantes, titulo } = resultado;
+  const bloques = resultado.capitulos[0]!;
   const nombre = (rol: string) => String(ctx[rol]!.nombre);
   const ilustracion = bloques.find((x) => x.tipo === "imagen");
   const editar = (paso: string) => `/crear/${paso}${paso.includes("?") ? "&" : "?"}volver=vista-previa`;

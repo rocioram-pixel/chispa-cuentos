@@ -16,13 +16,14 @@ const dirLibro = path.join(raiz, "content/imperio-gatas");
 const libro = JSON.parse(readFileSync(path.join(dirLibro, "libro.json"), "utf8")) as {
   titulo: string;
   capitulos: { archivo: string }[];
+  guia?: string;
 };
 
 const salidaMd = process.argv.includes("--md") ? process.argv[process.argv.indexOf("--md") + 1] : undefined;
 const md: string[] = [`# ${libro.titulo}: revisión de plantillas`, ""];
 let hayErrores = false;
 
-for (const cap of libro.capitulos) {
+for (const cap of [...libro.capitulos, ...(libro.guia ? [{ archivo: libro.guia }] : [])]) {
   const src = readFileSync(path.join(dirLibro, cap.archivo), "utf8");
   const errores = validarPlantilla(src);
   console.log(`\n== ${cap.archivo}`);

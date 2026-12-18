@@ -41,7 +41,7 @@ describe("capítulo 1", () => {
     expect(t).toContain("estábamos aburridas.");
     expect(t).toContain("Nosotras después vemos si quedó bonito.");
     expect(t).toContain("nosotras podíamos dedicarnos a jugar.");
-    expect(t).toContain("Nosotras le contestamos");
+    expect(t).toContain("Nosotras le contestamos cada una por su lado");
     expect(t).toContain("le hablamos las tres al mismo tiempo.");
     expect(t).toContain("no éramos millonarias ni gigantes.");
     expect(t).toContain("Soy las dos cosas, mellicita.");
